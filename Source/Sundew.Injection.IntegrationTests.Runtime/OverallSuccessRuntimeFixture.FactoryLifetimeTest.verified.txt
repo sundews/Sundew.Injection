@@ -7,7 +7,7 @@ Created: OverallSuccess.SingleInstancePerFactory.ImplementationSingleInstancePer
 Created: OverallSuccessDependency.ManualMultipleSingletonDependency - Id: 6
 Created: OverallSuccessDependency.ManualSingletonDependency - Id: 7
 Created: OverallSuccess.RequiredInterface.RequiredParameter - Id: 8
-Created: OverallSuccess.Generics.Generic`1[[System.Int32, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]] - Id: 9
+Created: OverallSuccess.Generics.Generic`1[[System.Int32, System.Private.CoreLib, Version=11.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]] - Id: 9
 Created: OverallSuccess.SingleInstancePerRequest.InjectableSingleInstancePerRequest - Id: 10
 Created: OverallSuccess.InterfaceSegregationBindings.InterfaceSegregationImplementation - Id: 11
 Created: OverallSuccess.ConstructorSelection.SelectConstructor - Id: 12

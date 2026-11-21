@@ -11,8 +11,6 @@ using System.Collections.Immutable;
 using Statement = Sundew.Injection.Generator.Stages.CodeGeneration.Syntax.Statement;
 
 internal readonly record struct MethodImplementation(
-
-    // ImmutableList<ParameterDeclaration> Parameters,
     ImmutableList<Declaration> Variables,
     ImmutableList<Statement> Statements)
 {

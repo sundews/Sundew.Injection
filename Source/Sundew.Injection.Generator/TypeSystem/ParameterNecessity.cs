@@ -9,8 +9,7 @@ namespace Sundew.Injection.Generator.TypeSystem;
 
 using System.Diagnostics.CodeAnalysis;
 
-[DiscriminatedUnions.DiscriminatedUnion]
-internal abstract partial record ParameterNecessity
+internal closed partial record ParameterNecessity
 {
     public abstract bool IsOptional { get; }
 

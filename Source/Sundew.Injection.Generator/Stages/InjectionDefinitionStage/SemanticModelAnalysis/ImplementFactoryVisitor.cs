@@ -171,9 +171,9 @@ internal class ImplementFactoryVisitor(
             allTypes = allTypes.Add(factoryNamedTypeSymbol);
         }
 
-        var factoryDeclarations = allTypes.Select(typeSymbol => (typeSymbol, namedType: analysisContext.TypeFactory.GetNamedType(typeSymbol))).DistinctByInOrder(x => x.namedType)
-            .Select(x => (members: x.typeSymbol.GetMembers().Where(IsEligibleMember).ToArray(), x.namedType))
-            .Where(x => x.members.Length > 0).ToArray();
+        var factoryDeclarations = allTypes.Select(typeSymbol => (typeSymbol, NamedType: analysisContext.TypeFactory.GetNamedType(typeSymbol))).DistinctByInOrder(x => x.NamedType)
+            .Select(x => (Members: x.typeSymbol.GetMembers().Where(IsEligibleMember).ToArray(), x.NamedType))
+            .Where(x => x.Members.Length > 0).ToArray();
 
         foreach (var (members, factoryType) in factoryDeclarations)
         {

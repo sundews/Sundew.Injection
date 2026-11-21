@@ -10,7 +10,8 @@ namespace Sundew.Injection.Generator.Stages.InjectionDefinitionStage;
 using Sundew.Base.Collections.Immutable;
 using Sundew.Injection.Generator.TypeSystem;
 
-internal record InjectionDefinition(string DefaultNamespace,
+internal record InjectionDefinition(
+    string DefaultNamespace,
     Inject RequiredParameterInjection,
     ValueArray<FactoryCreationDefinition> FactoryDefinitions,
     ValueDictionary<Type, ValueArray<BindingRegistration>> BindingRegistrations,

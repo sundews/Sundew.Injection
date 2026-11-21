@@ -76,13 +76,10 @@ internal sealed class ScopeResolverBuilder
             Scope.AutoScope => parentScope,
             Scope.NewInstanceScope => parentScope,
             Scope.SingleInstancePerRequestScope => parentScope == Scope.NewInstance ? suggestedScope : parentScope,
-            Scope.SingleInstancePerFuncResultScope => parentScope == Scope.NewInstance ||
-                                             parentScope == Scope.SingleInstancePerRequest
+            Scope.SingleInstancePerFuncResultScope => parentScope == Scope.NewInstance || parentScope == Scope.SingleInstancePerRequest
                 ? suggestedScope
                 : parentScope,
-            Scope.SingleInstancePerFactoryScope => parentScope == Scope.NewInstance ||
-                                                       parentScope == Scope.SingleInstancePerRequest ||
-                                                       parentScope is Scope.SingleInstancePerFuncResultScope
+            Scope.SingleInstancePerFactoryScope => parentScope == Scope.NewInstance || parentScope == Scope.SingleInstancePerRequest || parentScope is Scope.SingleInstancePerFuncResultScope
                 ? suggestedScope
                 : parentScope,
         };

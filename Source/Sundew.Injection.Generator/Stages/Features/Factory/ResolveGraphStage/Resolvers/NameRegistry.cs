@@ -20,8 +20,8 @@ public class NameRegistry<TValue> : ICache<string, TValue>, INameRegistrar<TValu
         this.registry[name] = value;
     }
 
-    public bool TryGet(string name, [NotNullWhen(true)] out TValue? value)
+    public bool TryGet(string key, [NotNullWhen(true)] out TValue? value)
     {
-        return this.registry.TryGetValue(name, out value);
+        return this.registry.TryGetValue(key, out value);
     }
 }

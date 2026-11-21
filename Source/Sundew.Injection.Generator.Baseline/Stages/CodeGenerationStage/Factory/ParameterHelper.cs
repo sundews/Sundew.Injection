@@ -117,7 +117,8 @@ internal static class ParameterHelper
         var accessorName = propertyAccessorParameter.AccessorProperty.Name;
         var parameter = new Parameter(parameterDeclaration.Type, parameterDeclaration.Name, true);
         Expression argument = isMember
-            ? new MemberAccessExpression(new MemberAccessExpression(new Identifier("this"), variableName), accessorName) : new MemberAccessExpression(new Identifier(variableName), accessorName);
+            ? new MemberAccessExpression(new MemberAccessExpression(new Identifier("this"), variableName), accessorName)
+            : new MemberAccessExpression(new Identifier(variableName), accessorName);
         if (parameterNode.RequiresNewInstance)
         {
             argument = new FuncInvocationExpression(argument, true);

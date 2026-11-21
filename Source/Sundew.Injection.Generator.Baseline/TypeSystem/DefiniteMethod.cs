@@ -9,7 +9,8 @@ namespace Sundew.Injection.Generator.TypeSystem;
 
 using Sundew.Base.Collections.Immutable;
 
-public readonly record struct DefiniteMethod(ValueArray<DefiniteParameter> Parameters,
+public readonly record struct DefiniteMethod(
+    ValueArray<DefiniteParameter> Parameters,
     string Name,
     DefiniteType ContainingType,
     ValueArray<DefiniteTypeArgument> TypeArguments,

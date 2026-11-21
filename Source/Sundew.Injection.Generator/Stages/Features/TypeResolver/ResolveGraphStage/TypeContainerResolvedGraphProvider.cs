@@ -44,7 +44,7 @@ public static class TypeContainerResolvedGraphProvider
             var factoryTypeAndCreateMethodsResolver = new FactoryTypeAndCreateMethodsResolver(nameRegistry);
             IEnumerable<(ServiceProviderImplementationDefinition ResolverCreationDefinition, IEnumerable<(Type Type, ValueArray<FactoryTargetDeclaration> FactoryTargets)> FactoryTargets)> resolveCreationDefinitionResults = resolverCreationDefinitions
                 .Select(resolverCreationDefinition => (resolverCreationDefinition,
-                    createMethods: resolverCreationDefinition.FactoryRegistrations
+                    CreateMethods: resolverCreationDefinition.FactoryRegistrations
                         .Select(resolverCreationDefinitionResult => factoryTypeAndCreateMethodsResolver.ResolveFactoryRegistration(resolverCreationDefinitionResult))));
 
             return resolveCreationDefinitionResults.Select(resolvedCreationDefinition =>

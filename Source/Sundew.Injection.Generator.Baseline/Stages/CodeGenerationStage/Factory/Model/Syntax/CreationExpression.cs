@@ -11,8 +11,7 @@ using System;
 using System.Collections.Generic;
 using CreationSource = Sundew.Injection.Generator.Stages.FactoryDataStage.CreationSource;
 
-internal sealed partial record CreationExpression
-    (CreationSource CreationSource, IReadOnlyList<Expression> Arguments) : InvocationExpressionBase(Arguments)
+internal sealed partial record CreationExpression(CreationSource CreationSource, IReadOnlyList<Expression> Arguments) : InvocationExpressionBase(Arguments)
 {
     public CreationExpression(CreationSource creationSource)
         : this(creationSource, Array.Empty<Expression>())

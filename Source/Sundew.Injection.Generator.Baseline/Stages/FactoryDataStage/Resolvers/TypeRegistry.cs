@@ -24,8 +24,8 @@ public class TypeRegistry<TValue> : ICache<Type, TValue>, ITypeRegistrar<TValue>
         }
     }
 
-    public bool TryGet(Type type, [NotNullWhen(true)] out TValue? value)
+    public bool TryGet(Type key, [NotNullWhen(true)] out TValue? value)
     {
-        return this.registry.TryGetValue(type, out value);
+        return this.registry.TryGetValue(key, out value);
     }
 }

@@ -13,8 +13,6 @@ namespace Sundew.Injection.Interception
     using System.Collections.Generic;
     using System.Reflection;
 
-    public delegate IReturn Invoke(IMethodCall methodCall, object target);
-
     public interface IInterceptor
     {
         void BeforeInvoke(IMethodCall methodCall, object target);

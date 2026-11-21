@@ -248,10 +248,12 @@ internal static class TypeConverter
 
     private static Lifecycle GetLifecycle(ITypeSymbol typeSymbol, IKnownInjectableTypes knownInjectableTypes)
     {
-        var initializeLifecycle = (typeSymbol.CanBeAssignedTo(knownInjectableTypes.IAsyncInitializableTypeSymbol) ||
-               typeSymbol.CanBeAssignedTo(knownInjectableTypes.IInitializableTypeSymbol)) ? Lifecycle.Initialization : Lifecycle.None;
-        var disposalLifecycle = (typeSymbol.CanBeAssignedTo(knownInjectableTypes.IAsyncDisposableTypeSymbol) ||
-               typeSymbol.CanBeAssignedTo(knownInjectableTypes.IDisposableTypeSymbol)) ? Lifecycle.Disposal : Lifecycle.None;
+        var initializeLifecycle = (typeSymbol.CanBeAssignedTo(knownInjectableTypes.IAsyncInitializableTypeSymbol) || typeSymbol.CanBeAssignedTo(knownInjectableTypes.IInitializableTypeSymbol))
+            ? Lifecycle.Initialization
+            : Lifecycle.None;
+        var disposalLifecycle = (typeSymbol.CanBeAssignedTo(knownInjectableTypes.IAsyncDisposableTypeSymbol) || typeSymbol.CanBeAssignedTo(knownInjectableTypes.IDisposableTypeSymbol))
+            ? Lifecycle.Disposal
+            : Lifecycle.None;
         return initializeLifecycle | disposalLifecycle;
     }
 

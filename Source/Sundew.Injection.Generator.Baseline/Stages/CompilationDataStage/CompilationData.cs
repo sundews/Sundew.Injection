@@ -9,7 +9,8 @@ namespace Sundew.Injection.Generator.Stages.CompilationDataStage;
 
 using Sundew.Injection.Generator.TypeSystem;
 
-public sealed record CompilationData(bool AreNullableAnnotationsSupported,
+public sealed record CompilationData(
+    bool AreNullableAnnotationsSupported,
     DefiniteBoundGenericType DisposableListType,
     NamedType IDisposableType,
     GenericType WeakKeyDisposingDictionary,

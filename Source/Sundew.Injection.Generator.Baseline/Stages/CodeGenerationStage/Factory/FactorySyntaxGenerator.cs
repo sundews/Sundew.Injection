@@ -77,14 +77,16 @@ internal class FactorySyntaxGenerator
             new ClassDeclaration(
                 factoryData.FactoryType,
                 !factoryImplementation.FactoryMethods.Any(),
-                [.. factoryImplementation.Fields.Select(x => new Field(x))
-                    .Concat(
-                        new Model.Syntax.MethodImplementation(
-                            new MethodDeclaration(DeclaredAccessibility.Public, false, factoryData.FactoryType.Name, factoryImplementation.Constructor.Parameters), factoryImplementation.Constructor.Statements).ToEnumerable<Member>(),
-                        factoryImplementation.CreateMethods.Select(x => new Model.Syntax.MethodImplementation(x.Declaration, x.MethodImplementation.Statements)),
-                        factoryImplementation.FactoryMethods.Select(x => new Model.Syntax.MethodImplementation(x.Declaration, x.MethodImplementation.Statements)),
-                        factoryImplementation.DisposeForMethodImplementations.Select(x => new Model.Syntax.MethodImplementation(x.Declaration, x.Statements)),
-                        disposeMethods)],
+                [
+                    .. factoryImplementation.Fields.Select(x => new Field(x))
+                        .Concat(
+                            new Model.Syntax.MethodImplementation(
+                                new MethodDeclaration(DeclaredAccessibility.Public, false, factoryData.FactoryType.Name, factoryImplementation.Constructor.Parameters), factoryImplementation.Constructor.Statements).ToEnumerable<Member>(),
+                            factoryImplementation.CreateMethods.Select(x => new Model.Syntax.MethodImplementation(x.Declaration, x.MethodImplementation.Statements)),
+                            factoryImplementation.FactoryMethods.Select(x => new Model.Syntax.MethodImplementation(x.Declaration, x.MethodImplementation.Statements)),
+                            factoryImplementation.DisposeForMethodImplementations.Select(x => new Model.Syntax.MethodImplementation(x.Declaration, x.Statements)),
+                            disposeMethods),
+                ],
                 interfaces);
         return new FactoryDeclarations(interfaceDeclaration, classDeclaration);
     }

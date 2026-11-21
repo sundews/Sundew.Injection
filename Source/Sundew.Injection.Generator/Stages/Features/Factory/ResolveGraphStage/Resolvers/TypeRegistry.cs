@@ -25,9 +25,9 @@ internal sealed class TypeRegistry<TValue> : ICache<TypeId, TValue>, ITypeRegist
         }
     }
 
-    public bool TryGet(TypeId type, [NotNullWhen(true)] out TValue? value)
+    public bool TryGet(TypeId key, [NotNullWhen(true)] out TValue? value)
     {
-        if (this.registry.TryGetValue(type, out var reference))
+        if (this.registry.TryGetValue(key, out var reference))
         {
             value = reference.Value!;
             return true;

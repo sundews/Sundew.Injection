@@ -47,17 +47,13 @@ internal sealed partial record InvocationExpression(Expression Expression, IRead
 [DiscriminatedUnions.DiscriminatedUnion]
 internal abstract partial record CreationExpression(IReadOnlyList<Expression> Arguments) : InvocationExpressionBase(Arguments)
 {
-    public sealed partial record Array
-        (Type ElementType, IReadOnlyList<Expression> Arguments) : CreationExpression(Arguments);
+    public sealed partial record Array(Type ElementType, IReadOnlyList<Expression> Arguments) : CreationExpression(Arguments);
 
-    public sealed partial record ConstructorCall
-        (Type Type, IReadOnlyList<Expression> Arguments) : CreationExpression(Arguments);
+    public sealed partial record ConstructorCall(Type Type, IReadOnlyList<Expression> Arguments) : CreationExpression(Arguments);
 
-    public sealed partial record StaticMethodCall
-        (Type? Type, string Name, ValueArray<FullTypeArgument> TypeArguments, IReadOnlyList<Expression> Arguments) : CreationExpression(Arguments);
+    public sealed partial record StaticMethodCall(Type? Type, string Name, ValueArray<FullTypeArgument> TypeArguments, IReadOnlyList<Expression> Arguments) : CreationExpression(Arguments);
 
-    public sealed partial record InstanceMethodCall
-        (Expression FactoryAccessExpression, string Name, ValueArray<FullTypeArgument> TypeArguments, IReadOnlyList<Expression> Arguments) : CreationExpression(Arguments);
+    public sealed partial record InstanceMethodCall(Expression FactoryAccessExpression, string Name, ValueArray<FullTypeArgument> TypeArguments, IReadOnlyList<Expression> Arguments) : CreationExpression(Arguments);
 
     public sealed partial record DefaultValue(Type Type) : CreationExpression(System.Array.Empty<Expression>());
 }

@@ -53,7 +53,8 @@ internal static class ParameterHelper
         var variableName = NameHelper.GetIdentifierNameForType(propertyAccessorParameter.AccessorProperty.ContainingType);
         var accessorName = propertyAccessorParameter.AccessorProperty.Name;
         Expression argument = parameterNode.ParameterSource.IsMember
-            ? new MemberAccessExpression(new MemberAccessExpression(Identifier.This, variableName), accessorName) : new MemberAccessExpression(new Identifier(variableName), accessorName);
+            ? new MemberAccessExpression(new MemberAccessExpression(Identifier.This, variableName), accessorName)
+            : new MemberAccessExpression(new Identifier(variableName), accessorName);
         if (propertyAccessorParameter.NeedsInvocation)
         {
             argument = new FuncInvocationExpression(argument, true);
