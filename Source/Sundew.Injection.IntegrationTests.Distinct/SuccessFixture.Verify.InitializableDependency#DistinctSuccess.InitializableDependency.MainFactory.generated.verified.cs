@@ -2,7 +2,7 @@
 #nullable enable
 namespace DistinctSuccess.InitializableDependency
 {
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Sundew.Injection.Generator", "0.1.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Sundew.Injection.Generator", "{GeneratorVersion}")]
     [global::Sundew.Injection.Factory("CreateUninitialized")]
     [global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
     public sealed partial class MainFactory : global::Sundew.Injection.IGeneratedFactory

@@ -2,7 +2,7 @@
 #nullable enable
 namespace DistinctSuccess.Parameters.OptionalLifecycleWithDefaultValue
 {
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Sundew.Injection.Generator", "0.1.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Sundew.Injection.Generator", "{GeneratorVersion}")]
     [global::Sundew.Injection.Factory("CreateUninitialized")]
     [global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
     public sealed partial class RootFactory : global::Sundew.Injection.IGeneratedFactory
